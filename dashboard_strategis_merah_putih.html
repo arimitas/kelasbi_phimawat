@@ -1,0 +1,263 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.db-header { background: #1B5E20; color: #fff; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+.db-header h1 { font-size: 15px; font-weight: 500; letter-spacing: 0.3px; }
+.db-header .meta { font-size: 12px; opacity: 0.75; }
+.db-badge { background: rgba(255,255,255,0.2); font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+.db-body { padding: 16px; background: var(--color-background-tertiary); border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); }
+.metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.metric-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; position: relative; }
+.metric-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; }
+.metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); line-height: 1.1; }
+.metric-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; }
+.metric-up { color: #2E7D32; font-weight: 500; }
+.metric-down { color: #C62828; font-weight: 500; }
+.metric-ann { position: absolute; right: 10px; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: #FFF9C4; border: 1px solid #F9A825; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: #F57F17; cursor: default; }
+.chart-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; margin-bottom: 14px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 14px; }
+.card-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.card-title .pill { background: var(--color-background-secondary); border-radius: 20px; padding: 2px 8px; font-size: 10px; }
+.ann-box { background: #E8F5E9; border: 1px solid #A5D6A7; border-radius: var(--border-radius-md); padding: 8px 10px; font-size: 11px; color: #1B5E20; margin-top: 10px; line-height: 1.5; }
+.ann-box b { font-weight: 500; }
+.ann-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.legend-row { display: flex; gap: 14px; font-size: 11px; color: var(--color-text-secondary); margin-bottom: 8px; flex-wrap: wrap; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+.bsc-row { display: flex; flex-direction: column; gap: 7px; }
+.bsc-item { display: flex; align-items: center; gap: 8px; }
+.bsc-label { font-size: 11px; color: var(--color-text-secondary); width: 110px; flex-shrink: 0; }
+.bsc-bar-wrap { flex: 1; background: var(--color-background-secondary); border-radius: 4px; height: 10px; position: relative; }
+.bsc-bar { height: 10px; border-radius: 4px; }
+.bsc-pct { font-size: 11px; font-weight: 500; width: 36px; text-align: right; }
+.top-prod { display: flex; flex-direction: column; gap: 6px; }
+.tp-item { display: flex; align-items: center; gap: 8px; }
+.tp-rank { width: 18px; height: 18px; border-radius: 50%; background: #1B5E20; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 500; flex-shrink: 0; }
+.tp-name { font-size: 12px; color: var(--color-text-primary); flex: 1; }
+.tp-val { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+.tp-trend { font-size: 10px; }
+.section-divider { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+</style>
+
+<div style="border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary);">
+  <div class="db-header">
+    <div>
+      <div class="db-badge" style="display:inline-block; margin-bottom:4px;">STRATEGIS · EXECUTIVE VIEW</div>
+      <h1>PT. Merah Putih — Business Intelligence Dashboard</h1>
+    </div>
+    <div class="meta">Update: 17 Apr 2025 · 08:00 WIB</div>
+  </div>
+  <div class="db-body">
+
+    <div class="section-divider">▸ ringkasan kinerja utama (KPI) — ytd 2025</div>
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="metric-ann" title="Anotasi">1</div>
+        <div class="metric-label">Revenue YTD</div>
+        <div class="metric-value">Rp 12,4M</div>
+        <div class="metric-sub"><span class="metric-up">▲ +14,2%</span> vs target Rp 13,6M</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-ann" title="Anotasi">2</div>
+        <div class="metric-label">Gross Margin</div>
+        <div class="metric-value">24,7%</div>
+        <div class="metric-sub"><span class="metric-down">▼ −0,8pp</span> vs target 25,5%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-ann" title="Anotasi">3</div>
+        <div class="metric-label">Customer Retention</div>
+        <div class="metric-value">83,2%</div>
+        <div class="metric-sub"><span class="metric-up">▲ +1,4pp</span> vs Q4 2024</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-ann" title="Anotasi">4</div>
+        <div class="metric-label">DSO (Hari Piutang)</div>
+        <div class="metric-value">52 hari</div>
+        <div class="metric-sub"><span class="metric-down">▼ Melewati target 45 hari</span></div>
+      </div>
+    </div>
+
+    <div class="ann-box" style="margin-bottom:14px;">
+      <b>① Revenue:</b> Rp 12,4M dari target Rp 13,6M — kekurangan Rp 1,2M dipicu oleh perlambatan permintaan Kalimantan (−18%) akibat turunnya harga CPO.&nbsp;&nbsp;
+      <b>② Gross Margin</b> tergerus 0,8pp akibat kenaikan harga baja dan aluminium impor. Perlu renegosiasi kontrak pemasok Q3.&nbsp;&nbsp;
+      <b>③ Retention 83%</b> di bawah target 85% — program loyalty distributor harus dipercepat.&nbsp;&nbsp;
+      <b>④ DSO 52 hari</b> melampaui batas 45 hari, mengindikasikan tekanan likuiditas di rantai distribusi.
+    </div>
+
+    <div class="chart-row">
+      <div class="card">
+        <div class="card-title">Tren Revenue Bulanan vs Target 2025 <span class="pill">Rp Juta</span></div>
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:#1B5E20;"></span>Revenue Aktual</span>
+          <span><span class="legend-dot" style="background:#A5D6A7; border: 1px dashed #2E7D32;"></span>Target</span>
+          <span><span class="legend-dot" style="background:#FFB74D;"></span>Harga CPO Index</span>
+        </div>
+        <div style="position:relative; height:200px;">
+          <canvas id="revChart" role="img" aria-label="Grafik tren revenue bulanan PT Merah Putih vs target 2025"></canvas>
+        </div>
+        <div class="ann-box" style="margin-top:8px; font-size:10px;">
+          <b>Cara membaca:</b> Batang hijau = revenue aktual tiap bulan. Garis putus = target. Garis oranye = indeks harga CPO (skala kanan). Korelasi positif antara harga CPO dan revenue mengkonfirmasi ketergantungan bisnis pada siklus komoditas.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Revenue per Wilayah <span class="pill">% kontribusi</span></div>
+        <div style="position:relative; height:180px;">
+          <canvas id="regionalChart" role="img" aria-label="Grafik pie revenue per wilayah distribusi"></canvas>
+        </div>
+        <div class="ann-box" style="margin-top:8px; font-size:10px;">
+          <b>Cara membaca:</b> Setiap irisan menunjukkan kontribusi wilayah terhadap total revenue. Riau & Sumut mendominasi (38%). Kalbar + Kalteng = 28% tapi menunjukkan tren perlambatan. Aceh = potensi pertumbuhan belum tergarap (4%).
+        </div>
+      </div>
+    </div>
+
+    <div class="ann-row">
+      <div class="card">
+        <div class="card-title">Balanced Scorecard Progress</div>
+        <div class="bsc-row">
+          <div class="bsc-item">
+            <div class="bsc-label">Revenue Growth</div>
+            <div class="bsc-bar-wrap"><div class="bsc-bar" style="width:86%; background:#1B5E20;"></div></div>
+            <div class="bsc-pct" style="color:#1B5E20;">86%</div>
+          </div>
+          <div class="bsc-item">
+            <div class="bsc-label">Gross Margin</div>
+            <div class="bsc-bar-wrap"><div class="bsc-bar" style="width:73%; background:#F57F17;"></div></div>
+            <div class="bsc-pct" style="color:#F57F17;">73%</div>
+          </div>
+          <div class="bsc-item">
+            <div class="bsc-label">Customer Retention</div>
+            <div class="bsc-bar-wrap"><div class="bsc-bar" style="width:98%; background:#1B5E20;"></div></div>
+            <div class="bsc-pct" style="color:#1B5E20;">98%</div>
+          </div>
+          <div class="bsc-item">
+            <div class="bsc-label">On-Time Delivery</div>
+            <div class="bsc-bar-wrap"><div class="bsc-bar" style="width:91%; background:#1B5E20;"></div></div>
+            <div class="bsc-pct" style="color:#1B5E20;">91%</div>
+          </div>
+          <div class="bsc-item">
+            <div class="bsc-label">Inventory Turnover</div>
+            <div class="bsc-bar-wrap"><div class="bsc-bar" style="width:62%; background:#C62828;"></div></div>
+            <div class="bsc-pct" style="color:#C62828;">62%</div>
+          </div>
+          <div class="bsc-item">
+            <div class="bsc-label">DSO Collection</div>
+            <div class="bsc-bar-wrap"><div class="bsc-bar" style="width:58%; background:#C62828;"></div></div>
+            <div class="bsc-pct" style="color:#C62828;">58%</div>
+          </div>
+          <div class="bsc-item">
+            <div class="bsc-label">BI Adoption Rate</div>
+            <div class="bsc-bar-wrap"><div class="bsc-bar" style="width:45%; background:#F57F17;"></div></div>
+            <div class="bsc-pct" style="color:#F57F17;">45%</div>
+          </div>
+        </div>
+        <div class="ann-box" style="margin-top:10px; font-size:10px;">
+          <b>Cara membaca:</b> Bar menunjukkan % pencapaian vs target tahunan. Hijau ≥85%, Oranye 60–84%, Merah &lt;60%. Inventory Turnover dan DSO memerlukan perhatian segera.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Top 5 Produk by Revenue</div>
+        <div class="top-prod">
+          <div class="tp-item">
+            <div class="tp-rank">1</div>
+            <div class="tp-name">Egrek (Sickles)</div>
+            <div class="tp-val">Rp 2,8M</div>
+            <div class="tp-trend metric-up" style="font-size:10px;">▲ 12%</div>
+          </div>
+          <div class="tp-item">
+            <div class="tp-rank">2</div>
+            <div class="tp-name">Dodos (Chisels)</div>
+            <div class="tp-val">Rp 2,1M</div>
+            <div class="tp-trend metric-up" style="font-size:10px;">▲ 8%</div>
+          </div>
+          <div class="tp-item">
+            <div class="tp-rank">3</div>
+            <div class="tp-name">Galah Carbon Fiber</div>
+            <div class="tp-val">Rp 1,7M</div>
+            <div class="tp-trend metric-up" style="font-size:10px;">▲ 22%</div>
+          </div>
+          <div class="tp-item">
+            <div class="tp-rank">4</div>
+            <div class="tp-name">Wheelbarrow Std</div>
+            <div class="tp-val">Rp 1,2M</div>
+            <div class="tp-trend metric-down" style="font-size:10px;">▼ 3%</div>
+          </div>
+          <div class="tp-item">
+            <div class="tp-rank">5</div>
+            <div class="tp-name">Safety Boots PVC</div>
+            <div class="tp-val">Rp 0,9M</div>
+            <div class="tp-trend metric-up" style="font-size:10px;">▲ 5%</div>
+          </div>
+        </div>
+        <div class="ann-box" style="margin-top:10px; font-size:10px;">
+          <b>Cara membaca:</b> 5 SKU teratas menyumbang 70% total revenue. Galah Carbon Fiber tumbuh tercepat (+22%) — sinyal adopsi teknologi alat modern oleh perkebunan. Wheelbarrow menurun, perlu analisis kompetitor.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Sinyal Strategis — AI Early Warning</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="background:#FFEBEE; border:1px solid #EF9A9A; border-radius:var(--border-radius-md); padding:8px 10px; font-size:11px; color:#B71C1C;">
+            <b>🔴 KRITIS:</b> Stok Egrek sz 38 di Kalteng diproyeksikan habis dalam 11 hari. Demand forecast menunjukkan lonjakan panen Q2.
+          </div>
+          <div style="background:#FFF8E1; border:1px solid #FFD54F; border-radius:var(--border-radius-md); padding:8px 10px; font-size:11px; color:#E65100;">
+            <b>🟡 PERHATIAN:</b> 3 distributor di Sumsel belum melakukan reorder >60 hari. Risiko churn 71% menurut model prediktif.
+          </div>
+          <div style="background:#E8F5E9; border:1px solid #A5D6A7; border-radius:var(--border-radius-md); padding:8px 10px; font-size:11px; color:#1B5E20;">
+            <b>🟢 PELUANG:</b> Harga CPO naik 8% 2 minggu terakhir. Model memprediksi kenaikan permintaan Dodos & Tojok 15–20% di Sumut dan Riau dalam 30 hari.
+          </div>
+        </div>
+        <div class="ann-box" style="margin-top:10px; font-size:10px;">
+          <b>Cara membaca:</b> Panel ini merupakan output model AI predictive. Merah = tindakan segera diperlukan. Kuning = monitor ketat. Hijau = peluang yang bisa dieksploitasi. CEO melihat ini tanpa perlu menunggu laporan mingguan.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt'];
+const revAct = [2.8, 3.1, 2.6, 2.9, null, null, null, null, null, null];
+const revTgt = [3.0, 3.2, 3.0, 3.4, 3.4, 3.5, 3.6, 3.8, 3.7, 3.8];
+const cpoBull = [92, 95, 88, 91, null, null, null, null, null, null];
+
+new Chart(document.getElementById('revChart'), {
+  data: {
+    labels: months,
+    datasets: [
+      { type: 'bar', label: 'Revenue Aktual', data: revAct, backgroundColor: '#2E7D32', borderRadius: 3 },
+      { type: 'line', label: 'Target', data: revTgt, borderColor: '#A5D6A7', borderDash: [4,3], borderWidth: 2, pointRadius: 0, fill: false, tension: 0.3 },
+      { type: 'line', label: 'CPO Index', data: cpoBull, borderColor: '#FFB74D', borderWidth: 2, pointRadius: 2, fill: false, tension: 0.4, yAxisID: 'y2' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+    scales: {
+      y: { ticks: { font: { size: 10 }, callback: v => 'Rp'+v+'M' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+      y2: { position: 'right', ticks: { font: { size: 10 } }, grid: { display: false } },
+      x: { ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+new Chart(document.getElementById('regionalChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Riau','Sumut','Kalbar','Kalteng','Kaltim','Sumsel','Jambi','Aceh','Kalsel','Sumbar'],
+    datasets: [{ data: [22,16,15,13,10,8,5,4,4,3],
+      backgroundColor: ['#1B5E20','#2E7D32','#388E3C','#43A047','#4CAF50','#66BB6A','#81C784','#A5D6A7','#C8E6C9','#E8F5E9'],
+      borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '60%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+    }
+  }
+});
+</script>

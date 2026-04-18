@@ -1,0 +1,260 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.db3-header { background: #388E3C; color: #fff; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+.db3-header h1 { font-size: 14px; font-weight: 500; }
+.db3-badge { background: rgba(255,255,255,0.18); font-size: 10px; padding: 2px 8px; border-radius: 20px; margin-bottom: 3px; display:inline-block; }
+.db3-body { padding: 12px; background: var(--color-background-tertiary); border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 11px 13px; }
+.card-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 9px; }
+.ann-box { background: #E8F5E9; border: 1px solid #A5D6A7; border-radius: var(--border-radius-md); padding: 6px 9px; font-size: 10px; color: #1B5E20; margin-top: 7px; line-height: 1.5; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 10px; }
+.section-div { font-size: 10px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.4px; margin: 0 0 7px; padding-bottom: 3px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.stat-big { font-size: 28px; font-weight: 500; }
+.stat-label { font-size: 10px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px; }
+.stat-sub { font-size: 10px; color: var(--color-text-secondary); margin-top: 2px; }
+.stock-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.stock-table th { text-align: left; padding: 4px 6px; font-size: 10px; color: var(--color-text-secondary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.stock-table td { padding: 5px 6px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: middle; }
+.stock-table tr:last-child td { border-bottom: none; }
+.stock-bar-wrap { width: 60px; height: 7px; background: var(--color-background-secondary); border-radius: 3px; display: inline-block; vertical-align: middle; }
+.stock-bar { height: 7px; border-radius: 3px; }
+.pill { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 500; }
+.ok { background: #E8F5E9; color: #1B5E20; }
+.warn { background: #FFF8E1; color: #E65100; }
+.crit { background: #FFEBEE; color: #B71C1C; }
+.ship-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.ship-item:last-child { border-bottom: none; }
+.ship-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 3px; flex-shrink: 0; }
+.ship-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+.ship-meta { font-size: 10px; color: var(--color-text-secondary); margin-top: 2px; }
+.alert-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: var(--border-radius-md); font-size: 11px; margin-bottom: 6px; }
+</style>
+
+<div style="border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary);">
+  <div class="db3-header">
+    <div>
+      <div class="db3-badge">OPERASIONAL · REAL-TIME MONITORING</div>
+      <h1>PT. Merah Putih — Gudang & Pengiriman Command Center</h1>
+    </div>
+    <div style="font-size:11px; opacity:0.75; text-align:right;">
+      <div>Gudang Malang — 17 Apr 2025</div>
+      <div style="font-size:10px; opacity:0.8;">Refresh: 5 menit sekali</div>
+    </div>
+  </div>
+  <div class="db3-body">
+
+    <div class="section-div">▸ ringkasan operasional hari ini</div>
+    <div class="grid3" style="margin-bottom:10px;">
+      <div class="card" style="text-align:center;">
+        <div class="stat-label">Order Masuk Hari Ini</div>
+        <div class="stat-big" style="color:#1B5E20;">47</div>
+        <div class="stat-sub">28 sudah diproses · 19 antre</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="stat-label">Pengiriman On-Time</div>
+        <div class="stat-big" style="color:#2E7D32;">94%</div>
+        <div class="stat-sub">3 dari 50 terlambat</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="stat-label">SKU Stok Kritis</div>
+        <div class="stat-big" style="color:#C62828;">5</div>
+        <div class="stat-sub">di bawah minimum order level</div>
+      </div>
+    </div>
+    <div class="ann-box" style="margin-bottom:10px; font-size:10px;">
+      <b>Cara membaca panel ringkasan:</b> Tiga angka ini adalah "vital signs" operasional harian. 47 order masuk hari ini — supervisor harus memastikan semua selesai diproses sebelum pkl 16.00. On-time delivery 94% sudah baik (target 95%). 5 SKU kritis = supervisor harus segera memproses purchase request ke pengadaan hari ini.
+    </div>
+
+    <div class="section-div">▸ status stok gudang malang — top 12 SKU</div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-title">Level Stok vs Minimum Order Level (MOL) — Update 08:00 WIB</div>
+      <table class="stock-table">
+        <thead>
+          <tr><th>SKU</th><th>Stok Saat Ini</th><th>MOL</th><th>Level</th><th>Est. Habis</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Egrek Kolong sz 38</td><td>142 pcs</td><td>200</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:35%; background:#C62828;"></div></div></td>
+            <td style="color:#C62828; font-weight:500;">11 hari</td>
+            <td><span class="pill crit">KRITIS</span></td>
+          </tr>
+          <tr>
+            <td>Dodos Kastrasi</td><td>310 pcs</td><td>250</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:80%; background:#2E7D32;"></div></div></td>
+            <td>32 hari</td>
+            <td><span class="pill ok">Aman</span></td>
+          </tr>
+          <tr>
+            <td>Tojok Loading Spike</td><td>188 pcs</td><td>200</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:45%; background:#F57F17;"></div></div></td>
+            <td style="color:#F57F17; font-weight:500;">18 hari</td>
+            <td><span class="pill warn">Perhatian</span></td>
+          </tr>
+          <tr>
+            <td>Galah Carbon 5m</td><td>85 pcs</td><td>120</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:30%; background:#C62828;"></div></div></td>
+            <td style="color:#C62828; font-weight:500;">9 hari</td>
+            <td><span class="pill crit">KRITIS</span></td>
+          </tr>
+          <tr>
+            <td>Safety Boots PVC 10"</td><td>420 pasang</td><td>300</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:95%; background:#2E7D32;"></div></div></td>
+            <td>45 hari</td>
+            <td><span class="pill ok">Aman</span></td>
+          </tr>
+          <tr>
+            <td>Wheelbarrow Standar</td><td>67 unit</td><td>80</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:42%; background:#F57F17;"></div></div></td>
+            <td style="color:#F57F17; font-weight:500;">21 hari</td>
+            <td><span class="pill warn">Perhatian</span></td>
+          </tr>
+          <tr>
+            <td>Jaring Buah 6x8m</td><td>34 pcs</td><td>80</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:20%; background:#C62828;"></div></div></td>
+            <td style="color:#C62828; font-weight:500;">7 hari</td>
+            <td><span class="pill crit">KRITIS</span></td>
+          </tr>
+          <tr>
+            <td>Klem Galah Nylon sz 38</td><td>512 pcs</td><td>400</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:88%; background:#2E7D32;"></div></div></td>
+            <td>38 hari</td>
+            <td><span class="pill ok">Aman</span></td>
+          </tr>
+          <tr>
+            <td>Sprayer (unit)</td><td>140 unit</td><td>100</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:75%; background:#2E7D32;"></div></div></td>
+            <td>28 hari</td>
+            <td><span class="pill ok">Aman</span></td>
+          </tr>
+          <tr>
+            <td>Rantai R size 5"</td><td>62 set</td><td>100</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:28%; background:#C62828;"></div></div></td>
+            <td style="color:#C62828; font-weight:500;">13 hari</td>
+            <td><span class="pill crit">KRITIS</span></td>
+          </tr>
+          <tr>
+            <td>Parang Bacok</td><td>280 pcs</td><td>200</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:82%; background:#2E7D32;"></div></div></td>
+            <td>33 hari</td>
+            <td><span class="pill ok">Aman</span></td>
+          </tr>
+          <tr>
+            <td>Egrek Kolong sz 32</td><td>95 pcs</td><td>150</td>
+            <td><div class="stock-bar-wrap"><div class="stock-bar" style="width:32%; background:#F57F17;"></div></div></td>
+            <td style="color:#F57F17; font-weight:500;">16 hari</td>
+            <td><span class="pill warn">Perhatian</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="ann-box">
+        <b>Cara membaca tabel stok:</b> Kolom "Level" = bar mini yang menunjukkan proporsi stok saat ini terhadap kapasitas normal (bukan MOL). Kolom "Est. Habis" = proyeksi hari berdasarkan rata-rata demand 7 hari terakhir. <b>KRITIS (merah)</b> = buat Purchase Request hari ini. <b>Perhatian (kuning)</b> = buat PO dalam 3 hari. <b>Aman (hijau)</b> = tidak ada tindakan diperlukan. MOL = Minimum Order Level, ambang batas di mana pesanan harus sudah diterima.
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Throughput Gudang — Picking & Packing Hari Ini</div>
+        <div style="position:relative; height:160px;">
+          <canvas id="throughputChart" role="img" aria-label="Line chart throughput gudang per jam hari ini"></canvas>
+        </div>
+        <div class="ann-box">
+          <b>Cara membaca:</b> Grafik garis menunjukkan berapa unit yang dipicking & dipacking per jam oleh tim gudang. Target per jam (garis putus) = 120 unit. Penurunan di jam 10–11 bisa menandakan hambatan (kekurangan tenaga, masalah alat, atau pencarian stok yang susah ditemukan). Supervisor perlu investigasi jika melandai signifikan.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Status Pengiriman Aktif — 17 Apr</div>
+        <div style="display:flex; flex-direction:column; gap:0;">
+          <div class="ship-item">
+            <div class="ship-dot" style="background:#2E7D32;"></div>
+            <div>
+              <div class="ship-title">PT Sawit Prima — Pekanbaru</div>
+              <div class="ship-meta">Egrek 200pcs + Dodos 80pcs · Ekspedisi JNE Cargo · ETA: 19 Apr</div>
+              <div class="ship-meta" style="color:#2E7D32;">✔ On-time · Dalam perjalanan</div>
+            </div>
+          </div>
+          <div class="ship-item">
+            <div class="ship-dot" style="background:#2E7D32;"></div>
+            <div>
+              <div class="ship-title">Koperasi Tani Makmur — Medan</div>
+              <div class="ship-meta">Safety Boots 40pcs + Sprayer 5unit · Ekspedisi SiCepat</div>
+              <div class="ship-meta" style="color:#2E7D32;">✔ Tiba hari ini pk 14.00</div>
+            </div>
+          </div>
+          <div class="ship-item">
+            <div class="ship-dot" style="background:#F57F17;"></div>
+            <div>
+              <div class="ship-title">CV Borneo Agri — Palangkaraya</div>
+              <div class="ship-meta">Galah Carbon 60pcs · Ekspedisi Wahana</div>
+              <div class="ship-meta" style="color:#F57F17;">⚠ Terlambat 1 hari — cuaca buruk Selat Karimata</div>
+            </div>
+          </div>
+          <div class="ship-item">
+            <div class="ship-dot" style="background:#C62828;"></div>
+            <div>
+              <div class="ship-title">PT Agro Nusantara — Samarinda</div>
+              <div class="ship-meta">Wheelbarrow 20unit · Ekspedisi Pos Indonesia</div>
+              <div class="ship-meta" style="color:#C62828;">✖ Terlambat 3 hari — barang salah gudang, perlu rerouting</div>
+            </div>
+          </div>
+          <div class="ship-item">
+            <div class="ship-dot" style="background:#2E7D32;"></div>
+            <div>
+              <div class="ship-title">PT Sinar Sawit — Jambi</div>
+              <div class="ship-meta">Tojok 120pcs + Rantai 30set · Jalur darat</div>
+              <div class="ship-meta" style="color:#2E7D32;">✔ Berangkat pkl 07.30 · ETA: 18 Apr</div>
+            </div>
+          </div>
+        </div>
+        <div class="ann-box">
+          <b>Cara membaca:</b> Setiap baris = satu shipment aktif dengan status real-time. Titik hijau = on-track. Kuning = ada hambatan tapi masih terkelola. Merah = masalah serius yang butuh eskalasi ke manajer logistik segera. Supervisor harus kontak ekspedisi untuk shipment merah hari ini.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-div">▸ alert & tindakan yang diperlukan hari ini</div>
+    <div class="alert-item" style="background:#FFEBEE; border:1px solid #EF9A9A;">
+      <div>🔴</div>
+      <div style="font-size:11px; color:#B71C1C;"><b>SEGERA:</b> Buat Purchase Request Egrek sz38 (min. 400 pcs), Galah Carbon 5m (min. 200 pcs), Jaring Buah 6x8m (min. 150 pcs), Rantai R 5" (min. 200 set) — kirim ke tim pengadaan sebelum pkl 10.00.</div>
+    </div>
+    <div class="alert-item" style="background:#FFF8E1; border:1px solid #FFD54F;">
+      <div>🟡</div>
+      <div style="font-size:11px; color:#E65100;"><b>HARI INI:</b> Hubungi ekspedisi Pos Indonesia terkait shipment PT Agro Nusantara (3 hari terlambat). Koordinasi rerouting dan informasikan pelanggan.</div>
+    </div>
+    <div class="alert-item" style="background:#E8F5E9; border:1px solid #A5D6A7;">
+      <div>🟢</div>
+      <div style="font-size:11px; color:#1B5E20;"><b>INFO:</b> 3 order besar masuk dari Sumut hari ini total Rp 280 juta. Pastikan picking diprioritaskan dan selesai hari ini untuk pengiriman besok pagi.</div>
+    </div>
+    <div class="ann-box" style="margin-top:6px; font-size:10px;">
+      <b>Cara membaca panel alert:</b> Ini adalah "to-do list berbasis data" yang dibuat otomatis oleh sistem BI setiap pagi berdasarkan kondisi stok, status pengiriman, dan order masuk. Supervisor tidak perlu lagi membuka banyak sistem terpisah — semua tindakan yang diperlukan sudah tersaji dengan prioritas yang jelas.
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('throughputChart'), {
+  type: 'line',
+  data: {
+    labels: ['07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00'],
+    datasets: [
+      { label: 'Aktual (unit/jam)', data: [80, 135, 128, 95, 88, 142, 138, 120],
+        borderColor: '#1B5E20', backgroundColor: 'rgba(27,94,32,0.08)', fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
+      { label: 'Target', data: [120,120,120,120,120,120,120,120],
+        borderColor: '#A5D6A7', borderDash: [4,3], borderWidth: 1.5, pointRadius: 0, fill: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 0, ticks: { font: { size: 10 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
+      x: { ticks: { font: { size: 10 } } }
+    }
+  }
+});
+</script>

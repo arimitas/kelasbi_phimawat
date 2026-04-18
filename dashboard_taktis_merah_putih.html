@@ -1,0 +1,194 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.db2-header { background: #2E7D32; color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+.db2-header h1 { font-size: 14px; font-weight: 500; }
+.db2-badge { background: rgba(255,255,255,0.18); font-size: 11px; padding: 2px 9px; border-radius: 20px; }
+.db2-body { padding: 14px; background: var(--color-background-tertiary); border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+.card-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 10px; }
+.ann-box { background: #E8F5E9; border: 1px solid #A5D6A7; border-radius: var(--border-radius-md); padding: 7px 10px; font-size: 10px; color: #1B5E20; margin-top: 8px; line-height: 1.5; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.row3 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 12px; }
+.section-div { font-size: 10px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.4px; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.perf-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.perf-table th { text-align: left; padding: 5px 6px; color: var(--color-text-secondary); font-weight: 500; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.perf-table td { padding: 6px 6px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: middle; }
+.perf-table tr:last-child td { border-bottom: none; }
+.bar-mini { height: 6px; border-radius: 3px; margin-top: 2px; }
+.status-pill { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 500; }
+.ok { background: #E8F5E9; color: #1B5E20; }
+.warn { background: #FFF8E1; color: #E65100; }
+.crit { background: #FFEBEE; color: #B71C1C; }
+.forecast-list { display: flex; flex-direction: column; gap: 6px; }
+.fc-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); }
+.fc-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+.fc-name { font-size: 12px; color: var(--color-text-primary); flex: 1; }
+.fc-forecast { font-size: 11px; color: var(--color-text-secondary); }
+.fc-delta { font-size: 11px; font-weight: 500; }
+.up { color: #2E7D32; }
+.dn { color: #C62828; }
+</style>
+
+<div style="border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary);">
+  <div class="db2-header">
+    <div>
+      <div class="db2-badge" style="display:inline-block; margin-bottom:3px;">TAKTIS · MANAJERIAL</div>
+      <h1>PT. Merah Putih — Sales & Procurement Intelligence</h1>
+    </div>
+    <div style="font-size:11px; opacity:0.75;">Minggu ke-16, Apr 2025</div>
+  </div>
+  <div class="db2-body">
+
+    <div class="section-div">▸ kinerja penjualan per wilayah — vs target bulan ini</div>
+    <div style="margin-bottom:12px;" class="card">
+      <div class="card-title">Realisasi Penjualan per Wilayah vs Target April 2025</div>
+      <div style="position:relative; height:220px;">
+        <canvas id="salesRegion" role="img" aria-label="Bar chart kinerja penjualan per wilayah vs target April 2025"></canvas>
+      </div>
+      <div class="ann-box">
+        <b>Cara membaca:</b> Batang hijau = realisasi bulan berjalan. Batang abu = target April. Jika batang hijau lebih pendek dari abu, wilayah tersebut under-performing. Riau dan Sumut on-track. Kalteng dan Kaltim di bawah target signifikan — perlu tindakan taktis segera (kunjungan manajer area, cek kompetitor lokal, atau review stok di distributor).
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <div class="card-title">Demand Forecast 30 Hari — Top SKU</div>
+        <div class="forecast-list">
+          <div class="fc-item">
+            <div class="fc-icon" style="background:#E8F5E9; color:#1B5E20;">E38</div>
+            <div class="fc-name">Egrek Kolong sz 38</div>
+            <div class="fc-forecast">1.240 unit</div>
+            <div class="fc-delta up">▲ +18%</div>
+          </div>
+          <div class="fc-item">
+            <div class="fc-icon" style="background:#E8F5E9; color:#1B5E20;">D</div>
+            <div class="fc-name">Dodos Kastrasi</div>
+            <div class="fc-forecast">870 unit</div>
+            <div class="fc-delta up">▲ +12%</div>
+          </div>
+          <div class="fc-item">
+            <div class="fc-icon" style="background:#FFF8E1; color:#E65100;">GC</div>
+            <div class="fc-name">Galah Carbon 5m</div>
+            <div class="fc-forecast">410 unit</div>
+            <div class="fc-delta up">▲ +25%</div>
+          </div>
+          <div class="fc-item">
+            <div class="fc-icon" style="background:#FFEBEE; color:#B71C1C;">WB</div>
+            <div class="fc-name">Wheelbarrow Std</div>
+            <div class="fc-forecast">320 unit</div>
+            <div class="fc-delta dn">▼ −5%</div>
+          </div>
+          <div class="fc-item">
+            <div class="fc-icon" style="background:#E8F5E9; color:#1B5E20;">T</div>
+            <div class="fc-name">Tojok Loading Spike</div>
+            <div class="fc-forecast">580 unit</div>
+            <div class="fc-delta up">▲ +9%</div>
+          </div>
+        </div>
+        <div class="ann-box">
+          <b>Cara membaca:</b> Angka adalah output model time-series ML (Prophet). Persentase = selisih vs bulan lalu. Gunakan ini untuk menentukan volume PO ke pemasok minggu ini. Galah Carbon +25% = sinyal strong, pastikan stok mencukupi sebelum panen raya.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Kinerja Tenaga Penjualan — April 2025</div>
+        <table class="perf-table">
+          <thead>
+            <tr><th>Sales</th><th>Wilayah</th><th>% Target</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Andi S.</td><td>Riau</td>
+              <td><div>108%</div><div class="bar-mini" style="width:100%; background:#2E7D32;"></div></td>
+              <td><span class="status-pill ok">On Track</span></td>
+            </tr>
+            <tr>
+              <td>Budi R.</td><td>Sumut</td>
+              <td><div>95%</div><div class="bar-mini" style="width:88%; background:#2E7D32;"></div></td>
+              <td><span class="status-pill ok">On Track</span></td>
+            </tr>
+            <tr>
+              <td>Citra M.</td><td>Kalbar</td>
+              <td><div>78%</div><div class="bar-mini" style="width:72%; background:#F57F17;"></div></td>
+              <td><span class="status-pill warn">Review</span></td>
+            </tr>
+            <tr>
+              <td>Dedi P.</td><td>Kalteng</td>
+              <td><div>61%</div><div class="bar-mini" style="width:56%; background:#C62828;"></div></td>
+              <td><span class="status-pill crit">At Risk</span></td>
+            </tr>
+            <tr>
+              <td>Eka W.</td><td>Kaltim</td>
+              <td><div>66%</div><div class="bar-mini" style="width:61%; background:#F57F17;"></div></td>
+              <td><span class="status-pill warn">Review</span></td>
+            </tr>
+            <tr>
+              <td>Fajar N.</td><td>Sumsel</td>
+              <td><div>89%</div><div class="bar-mini" style="width:82%; background:#2E7D32;"></div></td>
+              <td><span class="status-pill ok">On Track</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ann-box">
+          <b>Cara membaca:</b> % Target = realisasi penjualan bulan ini dibagi target. Bar mini memvisualisasikan pencapaian. Merah &lt;70% = perlu coaching segera atau investigasi hambatan lapangan. Dedi (Kalteng, 61%) butuh tindak lanjut prioritas.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-div">▸ analisis piutang & risiko pelanggan</div>
+    <div class="card">
+      <div class="card-title">Aging Piutang per Segmen Pelanggan (Rp Juta)</div>
+      <div style="position:relative; height:160px;">
+        <canvas id="agingChart" role="img" aria-label="Stacked bar chart aging piutang pelanggan"></canvas>
+      </div>
+      <div class="ann-box">
+        <b>Cara membaca:</b> Setiap batang = segmen pelanggan (Perkebunan Besar, Menengah, Distributor). Warna menunjukkan umur piutang: hijau = 0–30 hari (normal), kuning = 31–60 hari (perhatian), oranye = 61–90 hari (risiko), merah = &gt;90 hari (kritis, siap tindakan hukum). Semakin besar porsi merah dan oranye, semakin tinggi risiko kredit macet. Distributor memiliki piutang >90 hari terbesar — perlu eskalasi ke manajemen.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('salesRegion'), {
+  type: 'bar',
+  data: {
+    labels: ['Riau','Sumut','Kalbar','Kalteng','Kaltim','Sumsel','Jambi','Aceh'],
+    datasets: [
+      { label: 'Realisasi', data: [890, 720, 520, 380, 410, 340, 210, 160], backgroundColor: '#2E7D32', borderRadius: 3 },
+      { label: 'Target', data: [820, 750, 620, 600, 580, 360, 240, 180], backgroundColor: 'rgba(0,0,0,0.1)', borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: Rp ${ctx.raw}jt` } } },
+    scales: {
+      y: { ticks: { font: { size: 10 }, callback: v => 'Rp'+v+'jt' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+      x: { ticks: { font: { size: 10 }, maxRotation: 30 } }
+    }
+  }
+});
+
+new Chart(document.getElementById('agingChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Perkebunan Besar', 'Perkebunan Menengah', 'Distributor', 'Koperasi Tani'],
+    datasets: [
+      { label: '0–30 hari', data: [420, 180, 310, 80], backgroundColor: '#2E7D32' },
+      { label: '31–60 hari', data: [180, 90, 140, 30], backgroundColor: '#F9A825' },
+      { label: '61–90 hari', data: [80, 55, 90, 15], backgroundColor: '#F57F17' },
+      { label: '>90 hari', data: [40, 35, 110, 8], backgroundColor: '#C62828' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+    scales: {
+      x: { stacked: true, ticks: { font: { size: 10 } } },
+      y: { stacked: true, ticks: { font: { size: 10 }, callback: v => 'Rp'+v+'jt' }, grid: { color: 'rgba(0,0,0,0.05)' } }
+    }
+  }
+});
+</script>
